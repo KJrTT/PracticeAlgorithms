@@ -1,0 +1,110 @@
+﻿<Window x:Class="WpfApp1.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp1"
+        mc:Ignorable="d"
+        Title="Переводчик с обучением" Height="600" Width="1000">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Панель режимов и кнопок -->
+        <Grid Grid.Row="0" Margin="0,0,0,10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            
+            <!-- Режимы работы -->
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                <RadioButton x:Name="TrainingModeRadio" Content="Режим обучения" 
+                            IsChecked="True" Margin="0,0,20,0" Checked="ModeRadio_Checked"/>
+                <RadioButton x:Name="TranslationModeRadio" Content="Режим перевода" 
+                            Checked="ModeRadio_Checked"/>
+            </StackPanel>
+            
+            <!-- Кнопки -->
+            <StackPanel Grid.Row="1" Orientation="Horizontal">
+                <Button x:Name="LoadTrainingButton" Content="Загрузить пару для обучения" 
+                        Width="200" Height="30" Margin="0,0,10,0" Click="LoadTrainingButton_Click"/>
+                <Button x:Name="TrainButton" Content="Обучить систему" 
+                        Width="140" Height="30" Margin="0,0,10,0" Click="TrainButton_Click" IsEnabled="False"/>
+                <Button x:Name="LoadFileButton" Content="Загрузить для перевода" 
+                        Width="160" Height="30" Margin="0,0,10,0" Click="LoadFileButton_Click" IsEnabled="False"/>
+                <Button x:Name="TranslateButton" Content="Перевести" 
+                        Width="120" Height="30" Margin="0,0,10,0" Click="TranslateButton_Click" IsEnabled="False"/>
+                <Button x:Name="DownloadButton" Content="Скачать перевод" 
+                        Width="140" Height="30" Margin="0,0,10,0" Click="DownloadButton_Click" IsEnabled="False"/>
+                <TextBlock x:Name="StatusText" VerticalAlignment="Center" Margin="10,0,0,0" 
+                           Foreground="Gray" Text="Готов к работе"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Области для текста -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="5"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Оригинальный текст -->
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" x:Name="OriginalLabel" Text="Оригинальный текст (английский)" 
+                           FontWeight="Bold" Margin="0,0,0,5"/>
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" 
+                              HorizontalScrollBarVisibility="Auto">
+                    <TextBox x:Name="OriginalTextTextBox" 
+                             TextWrapping="Wrap" 
+                             AcceptsReturn="True" 
+                             VerticalScrollBarVisibility="Auto"
+                             FontFamily="Consolas"
+                             FontSize="12"
+                             IsReadOnly="False"/>
+                </ScrollViewer>
+            </Grid>
+
+            <!-- Разделитель -->
+            <Rectangle Grid.Column="1" Fill="LightGray"/>
+
+            <!-- Переведенный текст -->
+            <Grid Grid.Column="2" Margin="5,0,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" x:Name="TranslatedLabel" Text="Переведенный текст (русский)" 
+                           FontWeight="Bold" Margin="0,0,0,5"/>
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" 
+                              HorizontalScrollBarVisibility="Auto">
+                    <TextBox x:Name="TranslatedTextTextBox" 
+                             TextWrapping="Wrap" 
+                             AcceptsReturn="True" 
+                             VerticalScrollBarVisibility="Auto"
+                             FontFamily="Consolas"
+                             FontSize="12"
+                             IsReadOnly="False"
+                             Background="#F5F5F5"/>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+
+        <!-- Информационная панель -->
+        <Border Grid.Row="2" BorderBrush="LightGray" BorderThickness="1" 
+                Background="#FAFAFA" Padding="10" Margin="0,10,0,0">
+            <StackPanel>
+                <TextBlock x:Name="InfoText" Text="Загрузите .txt файл с английским текстом для перевода" 
+                           Foreground="DarkGray" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
