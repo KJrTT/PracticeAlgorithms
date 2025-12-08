@@ -44,6 +44,29 @@ namespace WpfApp1.Services
             return null;
         }
 
+        // Удаление всех пар слов из базы данных (для очистки неправильных пар) // Пока ещё используется
+        public async Task ClearAllWordPairsAsync()
+        {
+            using var connection = new SqlConnection(_connectionString);
+            await connection.OpenAsync();
+
+            var query = "DELETE FROM WordPairs";
+            using var command = new SqlCommand(query, connection);
+            await command.ExecuteNonQueryAsync();
+        }
+
+        // Удаление конкретной пары слов
+        public async Task DeleteWordPairAsync(string englishWord)
+        {
+            using var connection = new SqlConnection(_connectionString);
+            await connection.OpenAsync();
+
+            var query = "DELETE FROM WordPairs WHERE EnglishWord = @EnglishWord";
+            using var command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@EnglishWord", englishWord);
+            await command.ExecuteNonQueryAsync();
+        }
+
         public async Task AddOrUpdateWordPairAsync(string englishWord, string russianWord, double confidence = 0.5)
         {
             using var connection = new SqlConnection(_connectionString);
@@ -128,7 +151,8 @@ namespace WpfApp1.Services
             using var command = new SqlCommand(query, connection);
             command.Parameters.AddWithValue("@FilePath", filePath);
 
-            var count = (int)await command.ExecuteScalarAsync();
+            var result = await command.ExecuteScalarAsync();
+            var count = result != null ? (int)result : 0;
             return count > 0;
         }
 

@@ -1,0 +1,307 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\\u041F\u0435\u0442\u0440\\Desktop\\project_wpf\\WpfApp1\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|c:\\users\\\u043F\u0435\u0442\u0440\\desktop\\project_wpf\\wpfapp1\\wpfapp1\\database\\createdatabase.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}",
+      "RelativeMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|solutionrelative:wpfapp1\\database\\createdatabase.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|c:\\users\\\u043F\u0435\u0442\u0440\\desktop\\project_wpf\\wpfapp1\\wpfapp1\\services\\databaseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|solutionrelative:wpfapp1\\services\\databaseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|c:\\users\\\u043F\u0435\u0442\u0440\\desktop\\project_wpf\\wpfapp1\\wpfapp1\\services\\translationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|solutionrelative:wpfapp1\\services\\translationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|c:\\users\\\u043F\u0435\u0442\u0440\\desktop\\project_wpf\\wpfapp1\\wpfapp1\\services\\simplealignmentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|solutionrelative:wpfapp1\\services\\simplealignmentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|c:\\users\\\u043F\u0435\u0442\u0440\\desktop\\project_wpf\\wpfapp1\\wpfapp1\\services\\stopwordsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|solutionrelative:wpfapp1\\services\\stopwordsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|c:\\users\\\u043F\u0435\u0442\u0440\\desktop\\project_wpf\\wpfapp1\\wpfapp1\\services\\ocrservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|solutionrelative:wpfapp1\\services\\ocrservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|c:\\users\\\u043F\u0435\u0442\u0440\\desktop\\project_wpf\\wpfapp1\\wpfapp1\\services\\morphologyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|solutionrelative:wpfapp1\\services\\morphologyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|c:\\users\\\u043F\u0435\u0442\u0440\\desktop\\project_wpf\\wpfapp1\\wpfapp1\\services\\dictionaryinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|solutionrelative:wpfapp1\\services\\dictionaryinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|c:\\users\\\u043F\u0435\u0442\u0440\\desktop\\project_wpf\\wpfapp1\\wpfapp1\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|solutionrelative:wpfapp1\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|c:\\users\\\u043F\u0435\u0442\u0440\\desktop\\project_wpf\\wpfapp1\\wpfapp1\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|solutionrelative:wpfapp1\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|c:\\users\\\u043F\u0435\u0442\u0440\\desktop\\project_wpf\\wpfapp1\\wpfapp1\\models\\translationhistory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|solutionrelative:wpfapp1\\models\\translationhistory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|c:\\users\\\u043F\u0435\u0442\u0440\\desktop\\project_wpf\\wpfapp1\\wpfapp1\\models\\learnedterm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|solutionrelative:wpfapp1\\models\\learnedterm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|c:\\users\\\u043F\u0435\u0442\u0440\\desktop\\project_wpf\\wpfapp1\\wpfapp1\\models\\processedfile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|solutionrelative:wpfapp1\\models\\processedfile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|c:\\users\\\u043F\u0435\u0442\u0440\\desktop\\project_wpf\\wpfapp1\\wpfapp1\\models\\wordpair.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|solutionrelative:wpfapp1\\models\\wordpair.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|c:\\users\\\u043F\u0435\u0442\u0440\\desktop\\project_wpf\\wpfapp1\\wpfapp1\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|solutionrelative:wpfapp1\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|c:\\users\\\u043F\u0435\u0442\u0440\\.nuget\\packages\\tesseract\\5.2.0\\x64\\leptonica-1.82.0.dll||{177559E0-D141-11D0-92DF-00A0C9138C45}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|c:\\users\\\u043F\u0435\u0442\u0440\\desktop\\project_wpf\\wpfapp1\\wpfapp1\\database\\createdatabase.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|CodeFrame",
+      "RelativeMoniker": "D:0:0:{F63FF67C-D64C-4AAE-9FC9-E4DA02E41464}|WpfApp1\\WpfApp1.csproj|solutionrelative:wpfapp1\\database\\createdatabase.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|CodeFrame"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 100,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 16,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e5c86464-96be-4d7c-9a8b-abcb3bbf5f92}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "MorphologyService.cs",
+              "DocumentMoniker": "C:\\Users\\\u041F\u0435\u0442\u0440\\Desktop\\project_wpf\\WpfApp1\\WpfApp1\\Services\\MorphologyService.cs",
+              "RelativeDocumentMoniker": "WpfApp1\\Services\\MorphologyService.cs",
+              "ToolTip": "C:\\Users\\\u041F\u0435\u0442\u0440\\Desktop\\project_wpf\\WpfApp1\\WpfApp1\\Services\\MorphologyService.cs",
+              "RelativeToolTip": "WpfApp1\\Services\\MorphologyService.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAgwEIAAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T15:33:40.315Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "SimpleAlignmentService.cs",
+              "DocumentMoniker": "C:\\Users\\\u041F\u0435\u0442\u0440\\Desktop\\project_wpf\\WpfApp1\\WpfApp1\\Services\\SimpleAlignmentService.cs",
+              "RelativeDocumentMoniker": "WpfApp1\\Services\\SimpleAlignmentService.cs",
+              "ToolTip": "C:\\Users\\\u041F\u0435\u0442\u0440\\Desktop\\project_wpf\\WpfApp1\\WpfApp1\\Services\\SimpleAlignmentService.cs",
+              "RelativeToolTip": "WpfApp1\\Services\\SimpleAlignmentService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAwAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T14:14:49.091Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "StopWordsService.cs",
+              "DocumentMoniker": "C:\\Users\\\u041F\u0435\u0442\u0440\\Desktop\\project_wpf\\WpfApp1\\WpfApp1\\Services\\StopWordsService.cs",
+              "RelativeDocumentMoniker": "WpfApp1\\Services\\StopWordsService.cs",
+              "ToolTip": "C:\\Users\\\u041F\u0435\u0442\u0440\\Desktop\\project_wpf\\WpfApp1\\WpfApp1\\Services\\StopWordsService.cs",
+              "RelativeToolTip": "WpfApp1\\Services\\StopWordsService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAC0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-07T18:39:04.611Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "WordPair.cs",
+              "DocumentMoniker": "C:\\Users\\\u041F\u0435\u0442\u0440\\Desktop\\project_wpf\\WpfApp1\\WpfApp1\\Models\\WordPair.cs",
+              "RelativeDocumentMoniker": "WpfApp1\\Models\\WordPair.cs",
+              "ToolTip": "C:\\Users\\\u041F\u0435\u0442\u0440\\Desktop\\project_wpf\\WpfApp1\\WpfApp1\\Models\\WordPair.cs",
+              "RelativeToolTip": "WpfApp1\\Models\\WordPair.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-18T16:02:32.584Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "TranslationHistory.cs",
+              "DocumentMoniker": "C:\\Users\\\u041F\u0435\u0442\u0440\\Desktop\\project_wpf\\WpfApp1\\WpfApp1\\Models\\TranslationHistory.cs",
+              "RelativeDocumentMoniker": "WpfApp1\\Models\\TranslationHistory.cs",
+              "ToolTip": "C:\\Users\\\u041F\u0435\u0442\u0440\\Desktop\\project_wpf\\WpfApp1\\WpfApp1\\Models\\TranslationHistory.cs",
+              "RelativeToolTip": "WpfApp1\\Models\\TranslationHistory.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-18T16:02:25.109Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ProcessedFile.cs",
+              "DocumentMoniker": "C:\\Users\\\u041F\u0435\u0442\u0440\\Desktop\\project_wpf\\WpfApp1\\WpfApp1\\Models\\ProcessedFile.cs",
+              "RelativeDocumentMoniker": "WpfApp1\\Models\\ProcessedFile.cs",
+              "ToolTip": "C:\\Users\\\u041F\u0435\u0442\u0440\\Desktop\\project_wpf\\WpfApp1\\WpfApp1\\Models\\ProcessedFile.cs",
+              "RelativeToolTip": "WpfApp1\\Models\\ProcessedFile.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-18T15:51:16.675Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "TranslationService.cs",
+              "DocumentMoniker": "C:\\Users\\\u041F\u0435\u0442\u0440\\Desktop\\project_wpf\\WpfApp1\\WpfApp1\\Services\\TranslationService.cs",
+              "RelativeDocumentMoniker": "WpfApp1\\Services\\TranslationService.cs",
+              "ToolTip": "C:\\Users\\\u041F\u0435\u0442\u0440\\Desktop\\project_wpf\\WpfApp1\\WpfApp1\\Services\\TranslationService.cs",
+              "RelativeToolTip": "WpfApp1\\Services\\TranslationService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJYAAACkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-16T16:33:11.87Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "DictionaryInitializer.cs",
+              "DocumentMoniker": "C:\\Users\\\u041F\u0435\u0442\u0440\\Desktop\\project_wpf\\WpfApp1\\WpfApp1\\Services\\DictionaryInitializer.cs",
+              "RelativeDocumentMoniker": "WpfApp1\\Services\\DictionaryInitializer.cs",
+              "ToolTip": "C:\\Users\\\u041F\u0435\u0442\u0440\\Desktop\\project_wpf\\WpfApp1\\WpfApp1\\Services\\DictionaryInitializer.cs",
+              "RelativeToolTip": "WpfApp1\\Services\\DictionaryInitializer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-16T16:32:27.567Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "AssemblyInfo.cs",
+              "DocumentMoniker": "C:\\Users\\\u041F\u0435\u0442\u0440\\Desktop\\project_wpf\\WpfApp1\\WpfApp1\\AssemblyInfo.cs",
+              "RelativeDocumentMoniker": "WpfApp1\\AssemblyInfo.cs",
+              "ToolTip": "C:\\Users\\\u041F\u0435\u0442\u0440\\Desktop\\project_wpf\\WpfApp1\\WpfApp1\\AssemblyInfo.cs",
+              "RelativeToolTip": "WpfApp1\\AssemblyInfo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-16T16:14:27.126Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "leptonica-1.82.0.dll",
+              "DocumentMoniker": "C:\\Users\\\u041F\u0435\u0442\u0440\\.nuget\\packages\\tesseract\\5.2.0\\x64\\leptonica-1.82.0.dll",
+              "RelativeDocumentMoniker": "..\\..\\..\\.nuget\\packages\\tesseract\\5.2.0\\x64\\leptonica-1.82.0.dll",
+              "ToolTip": "C:\\Users\\\u041F\u0435\u0442\u0440\\.nuget\\packages\\tesseract\\5.2.0\\x64\\leptonica-1.82.0.dll",
+              "RelativeToolTip": "..\\..\\..\\.nuget\\packages\\tesseract\\5.2.0\\x64\\leptonica-1.82.0.dll",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001697|",
+              "WhenOpened": "2025-11-16T16:14:18.907Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "DatabaseService.cs",
+              "DocumentMoniker": "C:\\Users\\\u041F\u0435\u0442\u0440\\Desktop\\project_wpf\\WpfApp1\\WpfApp1\\Services\\DatabaseService.cs",
+              "RelativeDocumentMoniker": "WpfApp1\\Services\\DatabaseService.cs",
+              "ToolTip": "C:\\Users\\\u041F\u0435\u0442\u0440\\Desktop\\project_wpf\\WpfApp1\\WpfApp1\\Services\\DatabaseService.cs",
+              "RelativeToolTip": "WpfApp1\\Services\\DatabaseService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADkAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-16T16:10:00.613Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "LearnedTerm.cs",
+              "DocumentMoniker": "C:\\Users\\\u041F\u0435\u0442\u0440\\Desktop\\project_wpf\\WpfApp1\\WpfApp1\\Models\\LearnedTerm.cs",
+              "RelativeDocumentMoniker": "WpfApp1\\Models\\LearnedTerm.cs",
+              "ToolTip": "C:\\Users\\\u041F\u0435\u0442\u0440\\Desktop\\project_wpf\\WpfApp1\\WpfApp1\\Models\\LearnedTerm.cs",
+              "RelativeToolTip": "WpfApp1\\Models\\LearnedTerm.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-16T16:09:56.996Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CreateDatabase.sql ",
+              "DocumentMoniker": "C:\\Users\\\u041F\u0435\u0442\u0440\\Desktop\\project_wpf\\WpfApp1\\WpfApp1\\Database\\CreateDatabase.sql",
+              "RelativeDocumentMoniker": "WpfApp1\\Database\\CreateDatabase.sql",
+              "ToolTip": "C:\\Users\\\u041F\u0435\u0442\u0440\\Desktop\\project_wpf\\WpfApp1\\WpfApp1\\Database\\CreateDatabase.sql",
+              "RelativeToolTip": "WpfApp1\\Database\\CreateDatabase.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2025-11-16T16:09:48.119Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "OcrService.cs",
+              "DocumentMoniker": "C:\\Users\\\u041F\u0435\u0442\u0440\\Desktop\\project_wpf\\WpfApp1\\WpfApp1\\Services\\OcrService.cs",
+              "RelativeDocumentMoniker": "WpfApp1\\Services\\OcrService.cs",
+              "ToolTip": "C:\\Users\\\u041F\u0435\u0442\u0440\\Desktop\\project_wpf\\WpfApp1\\WpfApp1\\Services\\OcrService.cs",
+              "RelativeToolTip": "WpfApp1\\Services\\OcrService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACgAAACtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-16T16:09:31.406Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\\u041F\u0435\u0442\u0440\\Desktop\\project_wpf\\WpfApp1\\WpfApp1\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "WpfApp1\\MainWindow.xaml",
+              "ToolTip": "C:\\Users\\\u041F\u0435\u0442\u0440\\Desktop\\project_wpf\\WpfApp1\\WpfApp1\\MainWindow.xaml",
+              "RelativeToolTip": "WpfApp1\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-16T15:58:19.211Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "MainWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\\u041F\u0435\u0442\u0440\\Desktop\\project_wpf\\WpfApp1\\WpfApp1\\MainWindow.xaml.cs",
+              "RelativeDocumentMoniker": "WpfApp1\\MainWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\\u041F\u0435\u0442\u0440\\Desktop\\project_wpf\\WpfApp1\\WpfApp1\\MainWindow.xaml.cs",
+              "RelativeToolTip": "WpfApp1\\MainWindow.xaml.cs",
+              "ViewState": "AgIAAF4BAAAAAAAAAAAqwIgBAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-16T15:58:10.1Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
