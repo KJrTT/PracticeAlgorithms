@@ -30,8 +30,6 @@
             
             <!-- Кнопки -->
             <StackPanel Grid.Row="1" Orientation="Horizontal">
-                <Button x:Name="LoadTrainingButton" Content="Загрузить пару для обучения" 
-                        Width="200" Height="30" Margin="0,0,10,0" Click="LoadTrainingButton_Click"/>
                 <Button x:Name="TrainButton" Content="Обучить систему" 
                         Width="140" Height="30" Margin="0,0,10,0" Click="TrainButton_Click" IsEnabled="False"/>
                 <Button x:Name="LoadFileButton" Content="Загрузить для перевода" 
@@ -57,11 +55,18 @@
             <Grid Grid.Column="0">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
-                <TextBlock Grid.Row="0" x:Name="OriginalLabel" Text="Оригинальный текст (английский)" 
-                           FontWeight="Bold" Margin="0,0,0,5"/>
-                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" 
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,5">
+                    <TextBlock x:Name="OriginalLabel" Text="Оригинальный текст (английский)" 
+                               FontWeight="Bold" VerticalAlignment="Center"/>
+                    <Button x:Name="LoadOriginalFileButton" Content="📁 Загрузить файл" 
+                            Width="130" Height="25" Margin="10,0,0,0" 
+                            Click="LoadOriginalFileButton_Click" 
+                            ToolTip="Загрузить .txt файл или изображение с английским текстом"/>
+                </StackPanel>
+                <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" 
                               HorizontalScrollBarVisibility="Auto">
                     <TextBox x:Name="OriginalTextTextBox" 
                              TextWrapping="Wrap" 
@@ -69,7 +74,8 @@
                              VerticalScrollBarVisibility="Auto"
                              FontFamily="Consolas"
                              FontSize="12"
-                             IsReadOnly="False"/>
+                             IsReadOnly="False"
+                             TextChanged="OriginalTextTextBox_TextChanged"/>
                 </ScrollViewer>
             </Grid>
 
@@ -80,11 +86,18 @@
             <Grid Grid.Column="2" Margin="5,0,0,0">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
-                <TextBlock Grid.Row="0" x:Name="TranslatedLabel" Text="Переведенный текст (русский)" 
-                           FontWeight="Bold" Margin="0,0,0,5"/>
-                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" 
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,5">
+                    <TextBlock x:Name="TranslatedLabel" Text="Переведенный текст (русский)" 
+                               FontWeight="Bold" VerticalAlignment="Center"/>
+                    <Button x:Name="LoadTranslatedFileButton" Content="📁 Загрузить файл" 
+                            Width="130" Height="25" Margin="10,0,0,0" 
+                            Click="LoadTranslatedFileButton_Click"
+                            ToolTip="Загрузить .txt файл или изображение с русским переводом"/>
+                </StackPanel>
+                <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" 
                               HorizontalScrollBarVisibility="Auto">
                     <TextBox x:Name="TranslatedTextTextBox" 
                              TextWrapping="Wrap" 
@@ -93,7 +106,8 @@
                              FontFamily="Consolas"
                              FontSize="12"
                              IsReadOnly="False"
-                             Background="#F5F5F5"/>
+                             Background="#F5F5F5"
+                             TextChanged="TranslatedTextTextBox_TextChanged"/>
                 </ScrollViewer>
             </Grid>
         </Grid>

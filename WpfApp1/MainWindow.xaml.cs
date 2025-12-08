@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -42,6 +42,7 @@ namespace WpfApp1
         {
             try
             {
+                await _databaseService.ClearAllWordPairsAsync();
                 var initializer = new DictionaryInitializer(_databaseService);
                 await initializer.InitializeBasicDictionaryAsync();
                 StatusText.Text = "Словарь инициализирован";
@@ -61,10 +62,10 @@ namespace WpfApp1
         private void UpdateUIForMode()
         {
             // Проверяем, что элементы UI инициализированы
-            if (LoadTrainingButton == null || TrainButton == null || LoadFileButton == null || 
+            if (TrainButton == null || LoadFileButton == null || 
                 TranslateButton == null || OriginalLabel == null || TranslatedLabel == null ||
                 OriginalTextTextBox == null || TranslatedTextTextBox == null || InfoText == null ||
-                DownloadButton == null)
+                DownloadButton == null || LoadOriginalFileButton == null || LoadTranslatedFileButton == null)
             {
                 return; // Элементы еще не инициализированы
             }
@@ -72,24 +73,30 @@ namespace WpfApp1
             if (_isTrainingMode)
             {
                 // Режим обучения
-                LoadTrainingButton.IsEnabled = true;
                 TrainButton.IsEnabled = false;
                 LoadFileButton.IsEnabled = false;
                 TranslateButton.IsEnabled = false;
+                LoadOriginalFileButton.IsEnabled = true;
+                LoadTranslatedFileButton.IsEnabled = true;
+                LoadOriginalFileButton.Visibility = Visibility.Visible;
+                LoadTranslatedFileButton.Visibility = Visibility.Visible;
                 OriginalLabel.Text = "Оригинальный текст (английский)";
                 TranslatedLabel.Text = "Переведенный текст (русский) - для обучения";
                 OriginalTextTextBox.IsReadOnly = false;
                 TranslatedTextTextBox.IsReadOnly = false;
                 TranslatedTextTextBox.Background = System.Windows.Media.Brushes.White;
-                InfoText.Text = "Вставьте оригинальный английский текст слева и его перевод справа, затем нажмите 'Обучить систему'";
+                InfoText.Text = "Загрузите файлы с английским текстом и его переводом, или введите тексты вручную, затем нажмите 'Обучить систему'";
             }
             else
             {
                 // Режим перевода
-                LoadTrainingButton.IsEnabled = false;
                 TrainButton.IsEnabled = false;
                 LoadFileButton.IsEnabled = true;
                 TranslateButton.IsEnabled = false;
+                LoadOriginalFileButton.IsEnabled = false;
+                LoadTranslatedFileButton.IsEnabled = false;
+                LoadOriginalFileButton.Visibility = Visibility.Collapsed;
+                LoadTranslatedFileButton.Visibility = Visibility.Collapsed;
                 OriginalLabel.Text = "Оригинальный текст (английский)";
                 TranslatedLabel.Text = "Переведенный текст (русский)";
                 OriginalTextTextBox.IsReadOnly = false;
@@ -105,20 +112,106 @@ namespace WpfApp1
             DownloadButton.IsEnabled = false;
         }
 
-        private void LoadTrainingButton_Click(object sender, RoutedEventArgs e)
+        // Загрузка файла для английского текста
+        private async void LoadOriginalFileButton_Click(object sender, RoutedEventArgs e)
         {
-            // В режиме обучения пользователь вставляет тексты вручную
-            // Просто проверяем, что тексты введены
-            if (string.IsNullOrWhiteSpace(OriginalTextTextBox.Text) || 
-                string.IsNullOrWhiteSpace(TranslatedTextTextBox.Text))
+            var openFileDialog = new OpenFileDialog
             {
-                MessageBox.Show("Пожалуйста, введите оригинальный текст слева и переведенный текст справа.", 
-                    "Предупреждение", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
-            }
+                Filter = "Все файлы (*.*)|*.*|" +
+                         "Все поддерживаемые файлы (*.txt;*.png;*.tiff;*.tif;*.jpg;*.jpeg;*.bmp)|*.txt;*.png;*.tiff;*.tif;*.jpg;*.jpeg;*.bmp|" +
+                         "Текстовые файлы (*.txt)|*.txt|" +
+                         "Изображения PNG (*.png)|*.png|" +
+                         "Изображения TIFF (*.tiff;*.tif)|*.tiff;*.tif|" +
+                         "Изображения JPEG (*.jpg;*.jpeg)|*.jpg;*.jpeg|" +
+                         "Изображения BMP (*.bmp)|*.bmp",
+                FilterIndex = 1, // По умолчанию показывать все файлы
+                Title = "Выберите файл с английским текстом"
+            };
 
-            TrainButton.IsEnabled = true;
-            StatusText.Text = "Тексты готовы для обучения. Нажмите 'Обучить систему'";
+            if (openFileDialog.ShowDialog() == true)
+            {
+                try
+                {
+                    StatusText.Text = "Загрузка файла...";
+                    var text = await _ocrService.ExtractTextFromFileAsync(openFileDialog.FileName);
+                    OriginalTextTextBox.Text = text;
+                    StatusText.Text = $"Файл загружен: {System.IO.Path.GetFileName(openFileDialog.FileName)}";
+                    CheckTrainingReady();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Ошибка при загрузке файла: {ex.Message}", "Ошибка", 
+                        MessageBoxButton.OK, MessageBoxImage.Error);
+                    StatusText.Text = "Ошибка загрузки";
+                }
+            }
+        }
+
+        // Загрузка файла для русского текста
+        private async void LoadTranslatedFileButton_Click(object sender, RoutedEventArgs e)
+        {
+            var openFileDialog = new OpenFileDialog
+            {
+                Filter = "Все файлы (*.*)|*.*|" +
+                         "Все поддерживаемые файлы (*.txt;*.png;*.tiff;*.tif;*.jpg;*.jpeg;*.bmp)|*.txt;*.png;*.tiff;*.tif;*.jpg;*.jpeg;*.bmp|" +
+                         "Текстовые файлы (*.txt)|*.txt|" +
+                         "Изображения PNG (*.png)|*.png|" +
+                         "Изображения TIFF (*.tiff;*.tif)|*.tiff;*.tif|" +
+                         "Изображения JPEG (*.jpg;*.jpeg)|*.jpg;*.jpeg|" +
+                         "Изображения BMP (*.bmp)|*.bmp",
+                FilterIndex = 1, // По умолчанию показывать все файлы
+                Title = "Выберите файл с русским переводом"
+            };
+
+            if (openFileDialog.ShowDialog() == true)
+            {
+                try
+                {
+                    StatusText.Text = "Загрузка файла...";
+                    var text = await _ocrService.ExtractTextFromFileAsync(openFileDialog.FileName);
+                    TranslatedTextTextBox.Text = text;
+                    StatusText.Text = $"Файл загружен: {System.IO.Path.GetFileName(openFileDialog.FileName)}";
+                    CheckTrainingReady();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Ошибка при загрузке файла: {ex.Message}", "Ошибка", 
+                        MessageBoxButton.OK, MessageBoxImage.Error);
+                    StatusText.Text = "Ошибка загрузки";
+                }
+            }
+        }
+
+        // Проверка готовности к обучению
+        private void CheckTrainingReady()
+        {
+            if (!string.IsNullOrWhiteSpace(OriginalTextTextBox.Text) && 
+                !string.IsNullOrWhiteSpace(TranslatedTextTextBox.Text))
+            {
+                TrainButton.IsEnabled = true;
+                StatusText.Text = "Тексты готовы для обучения. Нажмите 'Обучить систему'";
+            }
+            else
+            {
+                TrainButton.IsEnabled = false;
+            }
+        }
+
+        // Обработчики изменения текста
+        private void OriginalTextTextBox_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
+        {
+            if (_isTrainingMode)
+            {
+                CheckTrainingReady();
+            }
+        }
+
+        private void TranslatedTextTextBox_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
+        {
+            if (_isTrainingMode)
+            {
+                CheckTrainingReady();
+            }
         }
 
         private async void TrainButton_Click(object sender, RoutedEventArgs e)
@@ -138,15 +231,42 @@ namespace WpfApp1
                 StatusText.Text = "Обучение системы...";
                 TrainButton.IsEnabled = false;
 
-                // Обучаем систему на основе пары текстов
-                var learnedCount = await _translationService.LearnFromPairAsync(originalText, translatedText);
+                // Итеративное обучение системы на основе пары текстов
+                var (learnedCount, qualityPercentage, isQualityAcceptable, iterations) = 
+                    await _translationService.LearnFromPairAsync(originalText, translatedText, 0.7, 5);
 
                 var wordCount = (await _databaseService.GetAllWordPairsAsync()).Count;
-                StatusText.Text = "Обучение завершено";
-                InfoText.Text = $"Система обучена. Изучено пар: {learnedCount}. Всего слов в словаре: {wordCount}";
                 
-                MessageBox.Show("Система успешно обучена на основе предоставленных текстов!", 
-                    "Успешно", MessageBoxButton.OK, MessageBoxImage.Information);
+                if (isQualityAcceptable)
+                {
+                    StatusText.Text = "Обучение завершено";
+                    InfoText.Text = $"Система обучена. Изучено пар: {learnedCount}. " +
+                                   $"Качество: {qualityPercentage:P0}. Итераций: {iterations}. Всего слов в словаре: {wordCount}";
+                    
+                    MessageBox.Show($"Система успешно обучена!\n\n" +
+                                   $"Изучено пар слов: {learnedCount}\n" +
+                                   $"Качество сопоставления: {qualityPercentage:P0}\n" +
+                                   $"Количество итераций: {iterations}\n" +
+                                   $"Всего слов в словаре: {wordCount}", 
+                        "Успешно", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+                else
+                {
+                    StatusText.Text = "Обучение не прошло проверку качества";
+                    InfoText.Text = $"Качество сопоставления: {qualityPercentage:P0} (требуется минимум 80%). " +
+                                   $"Итераций: {iterations}. Попробуйте предоставить более точные переводы.";
+                    
+                    MessageBox.Show($"Обучение не прошло проверку качества!\n\n" +
+                                   $"Качество сопоставления: {qualityPercentage:P0}\n" +
+                                   $"Количество итераций: {iterations}\n" +
+                                   $"Требуется минимум: 80%\n\n" +
+                                   $"Возможные причины:\n" +
+                                   $"• Тексты не соответствуют друг другу\n" +
+                                   $"• Слишком много незнакомых слов\n" +
+                                   $"• Разный порядок слов в предложениях\n\n" +
+                                   $"Попробуйте предоставить более точные переводы.", 
+                        "Низкое качество", MessageBoxButton.OK, MessageBoxImage.Warning);
+                }
             }
             catch (Exception ex)
             {
@@ -164,7 +284,14 @@ namespace WpfApp1
         {
             var openFileDialog = new OpenFileDialog
             {
-                Filter = "Текстовые файлы (*.txt)|*.txt|Все файлы (*.*)|*.*",
+                Filter = "Все файлы (*.*)|*.*|" +
+                         "Все поддерживаемые файлы (*.txt;*.png;*.tiff;*.tif;*.jpg;*.jpeg;*.bmp)|*.txt;*.png;*.tiff;*.tif;*.jpg;*.jpeg;*.bmp|" +
+                         "Текстовые файлы (*.txt)|*.txt|" +
+                         "Изображения PNG (*.png)|*.png|" +
+                         "Изображения TIFF (*.tiff;*.tif)|*.tiff;*.tif|" +
+                         "Изображения JPEG (*.jpg;*.jpeg)|*.jpg;*.jpeg|" +
+                         "Изображения BMP (*.bmp)|*.bmp",
+                FilterIndex = 1, // По умолчанию показывать все файлы
                 Title = "Выберите файл для перевода"
             };
 

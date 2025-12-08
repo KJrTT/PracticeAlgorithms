@@ -10,7 +10,7 @@ namespace WpfApp1.Services
             _databaseService = databaseService;
         }
 
-        // Реализовать проверку на правильность перевода (Согласованность слов, падежи и тд)
+        // Основной словарик
         public async Task InitializeBasicDictionaryAsync()
         {
             var basicTranslations = new Dictionary<string, string>
@@ -77,7 +77,20 @@ namespace WpfApp1.Services
                 { "week", "неделя" },
                 { "hour", "час" },
                 { "minute", "минута" },
-                { "second", "секунда" }
+                { "second", "секунда" },
+                { "In", "В" },
+                { "in", "в" },
+                { "of", " " },
+                { "to", " " },
+                { "an", " " },
+                { "for", "для" },
+                { "For", "Для" },
+                { "With", "Вместе" },
+                { "with", "вместе" },
+                { "Into", "В" },
+                { "into", "в" },
+                { "another", "другой" },
+                { "more", "большого" }
             };
 
             foreach (var translation in basicTranslations)
